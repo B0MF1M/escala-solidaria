@@ -36,7 +36,6 @@
           <li><a href="#inicio" data-rota="inicio">Ações</a></li>
           <li><a href="#acompanhar" data-rota="acompanhar">Minha inscrição</a></li>
           <li><a href="#coordenacao" data-rota="coordenacao">Área da coordenação</a></li>
-          <li><a href="#sobre" data-rota="sobre">Sobre o projeto</a></li>
           <li class="menu-cta"><a href="#inscricao" data-rota="inscricao">Quero ser voluntário</a></li>
         </ul>
       </nav>
@@ -334,99 +333,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ===================== TELA: SOBRE ===================== -->
-    <section class="tela" id="tela-sobre" aria-labelledby="titulo-sobre" hidden>
-      <header class="tela-cabecalho">
-        <p class="selo">Desafio 3 · Tecnologia para o Impacto Social</p>
-        <h1 id="titulo-sobre">Sobre o projeto</h1>
-        <p>Um MVP low-code para resolver um problema operacional comum em projetos sociais: organizar quem vai ajudar, em qual função e em qual ação.</p>
-      </header>
-
-      <div class="grade-sobre">
-        <article class="cartao cartao-sobre">
-          <h2>Problema identificado</h2>
-          <p>As inscrições de voluntários são feitas por mensagens no WhatsApp e listas de papel. A coordenação não sabe quantas pessoas realmente vão, sobram voluntários em uma função e faltam em outra, contatos se perdem e ninguém é avisado quando uma vaga abre. O resultado é retrabalho, ações desfalcadas e faltas sem aviso.</p>
-        </article>
-        <article class="cartao cartao-sobre">
-          <h2>Público afetado</h2>
-          <ul>
-            <li><strong>Coordenação</strong> do projeto social, que monta as escalas.</li>
-            <li><strong>Voluntários</strong>, que querem ajudar sem burocracia.</li>
-            <li><strong>Comunidade atendida</strong>, que depende de ações bem organizadas.</li>
-          </ul>
-        </article>
-        <article class="cartao cartao-sobre">
-          <h2>Solução proposta</h2>
-          <p>Um sistema web em que o voluntário se inscreve por formulário, os dados vão para um banco de dados (Google Sheets) e um workflow (Google Apps Script) controla vagas, lista de espera, e-mails e lembretes. A coordenação acompanha tudo em um painel.</p>
-        </article>
-        <article class="cartao cartao-sobre">
-          <h2>Principais funcionalidades</h2>
-          <ul>
-            <li>Agenda de ações com vagas por função em tempo real.</li>
-            <li>Formulário de inscrição com validação e consentimento LGPD.</li>
-            <li>Confirmação automática ou lista de espera.</li>
-            <li>Promoção automática da lista de espera quando alguém cancela.</li>
-            <li>E-mails de confirmação, aviso à coordenação e lembrete na véspera.</li>
-            <li>Painel com indicadores, filtros, busca, status e exportação CSV.</li>
-            <li>Escala por ação pronta para impressão.</li>
-          </ul>
-        </article>
-        <article class="cartao cartao-sobre cartao-destaque">
-          <h2>Resultado esperado</h2>
-          <p>Menos tempo da coordenação montando listas, nenhuma inscrição perdida, vagas distribuídas de forma equilibrada, menos faltas graças aos lembretes e dados confiáveis de participação para prestar contas e planejar as próximas ações.</p>
-        </article>
-      </div>
-
-      <section class="secao" aria-labelledby="titulo-arquitetura">
-        <header class="secao-cabecalho">
-          <hgroup>
-            <p class="selo">Como foi construído</p>
-            <h2 id="titulo-arquitetura" class="titulo-secao">Arquitetura do MVP</h2>
-          </hgroup>
-        </header>
-        <ol class="arquitetura">
-          <li>
-            <span class="arquitetura-etapa">Interface</span>
-            <strong>HTML, CSS e JavaScript</strong>
-            <p>Formulários, agenda e painel publicados em um link público.</p>
-          </li>
-          <li>
-            <span class="arquitetura-etapa">Workflow</span>
-            <strong>Google Apps Script</strong>
-            <p>Recebe a inscrição, verifica vagas, decide o status e dispara e-mails.</p>
-          </li>
-          <li>
-            <span class="arquitetura-etapa">Banco de dados</span>
-            <strong>Google Sheets</strong>
-            <p>Abas <em>Acoes</em>, <em>Inscricoes</em> e <em>Historico</em>.</p>
-          </li>
-          <li>
-            <span class="arquitetura-etapa">Notificação</span>
-            <strong>E-mail automático + rotina diária</strong>
-            <p>Confirmação, aviso de vaga liberada e lembrete na véspera.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="secao" aria-labelledby="titulo-equipe">
-        <header class="secao-cabecalho">
-          <hgroup>
-            <p class="selo">Créditos</p>
-            <h2 id="titulo-equipe" class="titulo-secao">Equipe</h2>
-          </hgroup>
-        </header>
-        <ul class="equipe">
-          <li class="cartao membro">
-            <span class="membro-avatar" aria-hidden="true">IB</span>
-            <div>
-              <p class="membro-nome">Italo Bomfim</p>
-              <p class="membro-papel">Pesquisa do problema, design, desenvolvimento e automações</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </section>
   </main>
 
   <!-- ===================== DIÁLOGO: NOVA AÇÃO ===================== -->
@@ -506,7 +412,6 @@
         <ul>
           <li><a href="#inicio">Ações</a></li>
           <li><a href="#acompanhar">Minha inscrição</a></li>
-          <li><a href="#sobre">Sobre o projeto</a></li>
           <li><a href="#coordenacao">Área da coordenação</a></li>
         </ul>
       </nav>

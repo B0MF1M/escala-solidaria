@@ -585,13 +585,12 @@
   }
 
   /* ----- Rotas ----- */
-  const ROTAS = ['inicio', 'inscricao', 'acompanhar', 'coordenacao', 'sobre'];
+  const ROTAS = ['inicio', 'inscricao', 'acompanhar', 'coordenacao'];
   const TITULOS = {
     inicio: 'Escala Solidária · Inscrição e escala de voluntários',
     inscricao: 'Quero ser voluntário · Escala Solidária',
     acompanhar: 'Acompanhar minha inscrição · Escala Solidária',
-    coordenacao: 'Painel da coordenação · Escala Solidária',
-    sobre: 'Sobre o projeto · Escala Solidária'
+    coordenacao: 'Painel da coordenação · Escala Solidária'
   };
   let primeiraRota = true;
 
