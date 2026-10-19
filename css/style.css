@@ -277,7 +277,8 @@ code {
 .topo-interno {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   max-width: var(--largura);
   min-height: 72px;
   margin: 0 auto;
@@ -288,7 +289,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-right: auto;
+  flex: 0 0 210px;
   font-family: var(--fonte-titulo);
   font-size: 1.2rem;
   font-weight: 600;
@@ -301,10 +302,18 @@ code {
   color: var(--coral-texto);
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
 .menu ul {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: center;
+  flex: 1;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -341,7 +350,10 @@ code {
 }
 
 .menu-cta {
-  margin-left: 0.75rem;
+  margin-left: auto;
+  flex: 0 0 210px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .menu-cta a {
@@ -2301,6 +2313,10 @@ progress.is-lotada::-moz-progress-bar {
     gap: 0.75rem;
   }
 
+  .marca {
+    flex: 1;
+  }
+
   .menu-botao {
     display: block;
   }
@@ -2325,6 +2341,7 @@ progress.is-lotada::-moz-progress-bar {
   .menu ul {
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
   }
 
@@ -2345,9 +2362,12 @@ progress.is-lotada::-moz-progress-bar {
 
   .menu-cta {
     margin: 1rem 0 0;
+    flex: none;
+    display: block;
   }
 
   .menu-cta a {
+    display: block;
     padding: 0.85rem 1rem;
     text-align: center;
   }
