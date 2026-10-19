@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala Solidária · Inscrição e escala de voluntários</title>
+  <meta name="description" content="MVP para projetos sociais organizarem a inscrição e a escala de voluntários por ação: formulário online, controle automático de vagas, lista de espera, notificações e painel da coordenação.">
+  <meta name="author" content="Italo Bomfim">
+  <meta name="theme-color" content="#2A1B3D">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topo">
+    <div class="topo-interno">
+      <a class="marca" href="#inicio" aria-label="Escala Solidária: página inicial">
+        <img src="assets/logo.svg" width="40" height="40" alt="">
+        <span class="marca-texto">Escala <strong>Solidária</strong></span>
+      </a>
+
+      <button type="button" class="menu-botao" id="botao-menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao-barras" aria-hidden="true"></span>
+        <span class="visualmente-oculto">Abrir menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio" data-rota="inicio">Ações</a></li>
+          <li><a href="#acompanhar" data-rota="acompanhar">Minha inscrição</a></li>
+          <li><a href="#coordenacao" data-rota="coordenacao">Área da coordenação</a></li>
+          <li><a href="#sobre" data-rota="sobre">Sobre o projeto</a></li>
+          <li class="menu-cta"><a href="#inscricao" data-rota="inscricao">Quero ser voluntário</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== TELA: INÍCIO / AÇÕES ===================== -->
+    <section class="tela" id="tela-inicio" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <div class="hero-texto">
+          <p class="selo">Coletivo Mãos Dadas · Voluntariado</p>
+          <h1 id="titulo-inicio">Cada vaga preenchida é uma <em>ação que acontece</em>.</h1>
+          <p class="hero-lead">Escolha uma ação, inscreva-se na função que combina com você e receba a confirmação na hora. Sem lista de papel, sem nome perdido no grupo de WhatsApp.</p>
+          <p class="hero-botoes">
+            <a class="botao botao-primario botao-grande" href="#inscricao">Quero ser voluntário</a>
+            <a class="botao botao-fantasma botao-grande" href="#proximas-acoes">Ver próximas ações</a>
+          </p>
+          <dl class="hero-numeros">
+            <div>
+              <dt>Ações abertas</dt>
+              <dd data-numero="acoes">0</dd>
+            </div>
+            <div>
+              <dt>Voluntários confirmados</dt>
+              <dd data-numero="confirmados">0</dd>
+            </div>
+            <div>
+              <dt>Vagas disponíveis</dt>
+              <dd data-numero="vagas">0</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="hero-figura">
+          <img src="assets/voluntarios.jpg" width="1200" height="896" alt="Ilustração de voluntários carregando caixas de doação, conferindo uma lista de presença, pintando um mural e lendo com uma criança.">
+        </figure>
+      </div>
+
+      <section class="passos" aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos" class="visualmente-oculto">Como funciona</h2>
+        <ol class="passos-lista">
+          <li>
+            <span class="passo-numero" aria-hidden="true">01</span>
+            <h3>Escolha a ação</h3>
+            <p>Veja data, local e quantas vagas ainda faltam em cada função.</p>
+          </li>
+          <li>
+            <span class="passo-numero" aria-hidden="true">02</span>
+            <h3>Inscreva-se em 1 minuto</h3>
+            <p>Preencha o formulário. O sistema confere a vaga automaticamente.</p>
+          </li>
+          <li>
+            <span class="passo-numero" aria-hidden="true">03</span>
+            <h3>Receba a confirmação</h3>
+            <p>Você ganha um protocolo, recebe e-mail e um lembrete na véspera.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" id="proximas-acoes" aria-labelledby="titulo-acoes">
+        <header class="secao-cabecalho">
+          <hgroup>
+            <p class="selo">Agenda</p>
+            <h2 id="titulo-acoes">Próximas ações</h2>
+          </hgroup>
+          <p class="secao-descricao">As barras mostram em tempo real quantas vagas já foram preenchidas em cada função.</p>
+        </header>
+        <div class="grade-acoes" id="lista-acoes" aria-live="polite" aria-busy="true"></div>
+      </section>
+    </section>
+
+    <!-- ===================== TELA: INSCRIÇÃO ===================== -->
+    <section class="tela" id="tela-inscricao" aria-labelledby="titulo-inscricao" hidden>
+      <header class="tela-cabecalho">
+        <p class="selo">Inscrição</p>
+        <h2 id="titulo-inscricao">Quero ser voluntário</h2>
+        <p>Preencha seus dados e escolha onde quer ajudar. Se a função estiver lotada, você entra automaticamente na lista de espera e é avisado se uma vaga abrir.</p>
+      </header>
+
+      <div class="inscricao-layout" id="inscricao-layout">
+        <form class="cartao formulario" id="form-inscricao" novalidate>
+          <p class="armadilha" aria-hidden="true">
+            <label for="insc-site">Não preencha este campo</label>
+            <input type="text" id="insc-site" name="site" tabindex="-1" autocomplete="off">
+          </p>
+          <fieldset>
+            <legend><span class="legenda-etapa">Etapa 1 de 2</span> Seus dados</legend>
+            <p class="campo">
+              <label for="insc-nome">Nome completo</label>
+              <input type="text" id="insc-nome" name="nome" autocomplete="name" required minlength="3" maxlength="80" aria-describedby="erro-insc-nome">
+              <span class="campo-erro" id="erro-insc-nome"></span>
+            </p>
+            <div class="campos-duplos">
+              <p class="campo">
+                <label for="insc-email">E-mail</label>
+                <input type="email" id="insc-email" name="email" autocomplete="email" required maxlength="120" aria-describedby="erro-insc-email">
+                <span class="campo-erro" id="erro-insc-email"></span>
+              </p>
+              <p class="campo">
+                <label for="insc-telefone">WhatsApp</label>
+                <input type="tel" id="insc-telefone" name="telefone" autocomplete="tel" required placeholder="(71) 99999-9999" maxlength="16" aria-describedby="erro-insc-telefone">
+                <span class="campo-erro" id="erro-insc-telefone"></span>
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legenda-etapa">Etapa 2 de 2</span> Onde você quer ajudar</legend>
+            <p class="campo">
+              <label for="insc-acao">Ação</label>
+              <select id="insc-acao" name="acao_id" required aria-describedby="erro-insc-acao">
+                <option value="">Selecione uma ação</option>
+              </select>
+              <span class="campo-erro" id="erro-insc-acao"></span>
+            </p>
+            <fieldset class="grupo-funcoes" aria-describedby="erro-insc-funcao">
+              <legend>Função</legend>
+              <div class="lista-funcoes" id="lista-funcoes">
+                <p class="vazio">Selecione uma ação para ver as funções e as vagas.</p>
+              </div>
+              <span class="campo-erro" id="erro-insc-funcao"></span>
+            </fieldset>
+            <p class="campo">
+              <label for="insc-obs">Experiência ou observações <span class="opcional">(opcional)</span></label>
+              <textarea id="insc-obs" name="observacoes" rows="3" maxlength="400" placeholder="Ex.: já fui monitor de reforço escolar; tenho carro para ajudar no transporte."></textarea>
+            </p>
+          </fieldset>
+
+          <p class="campo-check">
+            <input type="checkbox" id="insc-consentimento" name="consentimento" required aria-describedby="erro-insc-consentimento">
+            <label for="insc-consentimento">Autorizo o uso dos meus dados apenas para a organização das ações do coletivo, conforme a LGPD.</label>
+            <span class="campo-erro" id="erro-insc-consentimento"></span>
+          </p>
+
+          <button type="submit" class="botao botao-primario botao-grande botao-bloco" id="botao-inscrever">Confirmar inscrição</button>
+        </form>
+
+        <aside class="cartao cartao-escuro fluxo-info" aria-labelledby="titulo-fluxo">
+          <h3 id="titulo-fluxo">O que acontece quando você envia?</h3>
+          <ol class="fluxo">
+            <li><strong>Gravação</strong> A inscrição é salva no banco de dados (Google Sheets).</li>
+            <li><strong>Verificação de vaga</strong> O workflow confere se ainda há vaga na função escolhida.</li>
+            <li><strong>Confirmação ou espera</strong> Com vaga, a inscrição é confirmada. Sem vaga, você entra na lista de espera.</li>
+            <li><strong>Notificação</strong> Você recebe o protocolo por e-mail e a coordenação é avisada.</li>
+            <li><strong>Lembrete</strong> Na véspera da ação, chega um lembrete automático.</li>
+          </ol>
+        </aside>
+      </div>
+
+      <section class="cartao resultado" id="resultado-inscricao" tabindex="-1" aria-live="polite" hidden></section>
+    </section>
+
+    <!-- ===================== TELA: ACOMPANHAR ===================== -->
+    <section class="tela" id="tela-acompanhar" aria-labelledby="titulo-acompanhar" hidden>
+      <header class="tela-cabecalho">
+        <p class="selo">Transparência</p>
+        <h2 id="titulo-acompanhar">Acompanhar minha inscrição</h2>
+        <p>Informe o protocolo recebido e o e-mail usado na inscrição para ver o status atualizado ou avisar que não poderá comparecer.</p>
+      </header>
+
+      <form class="cartao formulario formulario-linha" id="form-consulta" novalidate>
+        <p class="campo">
+          <label for="consulta-protocolo">Protocolo</label>
+          <input type="text" id="consulta-protocolo" name="protocolo" required placeholder="ES-XXXXXXX" autocomplete="off" spellcheck="false">
+        </p>
+        <p class="campo">
+          <label for="consulta-email">E-mail</label>
+          <input type="email" id="consulta-email" name="email" required autocomplete="email">
+        </p>
+        <button type="submit" class="botao botao-primario" id="botao-consultar">Consultar</button>
+      </form>
+
+      <div id="resultado-consulta" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== TELA: COORDENAÇÃO ===================== -->
+    <section class="tela" id="tela-coordenacao" aria-labelledby="titulo-coordenacao" hidden>
+      <header class="tela-cabecalho tela-cabecalho-acoes" id="cabecalho-painel" hidden>
+        <hgroup>
+          <p class="selo">Gestão</p>
+          <h2 id="titulo-coordenacao">Painel da coordenação</h2>
+          <p>Acompanhe vagas, presença e lista de espera. Toda mudança de status dispara as automações.</p>
+        </hgroup>
+        <menu class="barra-acoes" id="acoes-painel" aria-label="Ações do painel">
+          <li><button type="button" class="botao botao-fantasma" id="botao-exportar">Exportar CSV</button></li>
+          <li><button type="button" class="botao botao-fantasma" id="botao-rotina">Enviar lembretes</button></li>
+          <li><button type="button" class="botao botao-primario" id="botao-nova-acao">Nova ação</button></li>
+        </menu>
+      </header>
+
+      <div class="aviso" id="aviso-modo">
+        <p id="aviso-texto"></p>
+        <button type="button" class="botao botao-texto" id="botao-restaurar" hidden>Restaurar dados de exemplo</button>
+      </div>
+
+      <form class="login" id="form-chave" aria-labelledby="titulo-login" hidden>
+        <p class="selo">Área restrita</p>
+        <h2 id="titulo-login">Acesso da coordenação</h2>
+        <p class="login-texto">Entre com a senha da coordenação para acompanhar inscrições, escalas e indicadores.</p>
+        <p class="campo">
+          <label for="chave-coordenacao">Senha</label>
+          <input type="password" id="chave-coordenacao" name="chave" required autocomplete="current-password">
+        </p>
+        <button type="submit" class="botao botao-primario botao-bloco" id="botao-entrar">Entrar no painel</button>
+        <p class="login-ajuda">É voluntário? <a href="#acompanhar">Consulte sua inscrição</a></p>
+      </form>
+
+      <div class="painel" id="painel-conteudo" aria-busy="true" hidden>
+        <section aria-labelledby="titulo-indicadores">
+          <h3 id="titulo-indicadores" class="visualmente-oculto">Indicadores</h3>
+          <ul class="indicadores" id="indicadores"></ul>
+        </section>
+
+        <section class="cartao alertas" aria-labelledby="titulo-alertas">
+          <h3 id="titulo-alertas">Pontos de atenção</h3>
+          <ul class="lista-alertas" id="lista-alertas"></ul>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-inscricoes">
+          <header class="cartao-cabecalho">
+            <h3 id="titulo-inscricoes">Inscrições</h3>
+            <p class="contagem" id="contagem-inscricoes"></p>
+          </header>
+
+          <form class="filtros" id="form-filtros" role="search" aria-label="Filtrar inscrições">
+            <p class="campo campo-busca">
+              <label for="filtro-busca">Buscar</label>
+              <input type="search" id="filtro-busca" name="busca" placeholder="Nome, e-mail ou protocolo">
+            </p>
+            <p class="campo">
+              <label for="filtro-acao">Ação</label>
+              <select id="filtro-acao" name="acao">
+                <option value="">Todas</option>
+              </select>
+            </p>
+            <p class="campo">
+              <label for="filtro-status">Status</label>
+              <select id="filtro-status" name="status">
+                <option value="">Todos</option>
+              </select>
+            </p>
+            <button type="reset" class="botao botao-texto">Limpar</button>
+          </form>
+
+          <div class="tabela-rolagem">
+            <table class="tabela">
+              <caption class="visualmente-oculto">Lista de inscrições de voluntários com status e opção de atualização</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Protocolo</th>
+                  <th scope="col">Voluntário</th>
+                  <th scope="col">Ação e função</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Atualizar</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-inscricoes"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="painel-colunas">
+          <section class="cartao" id="cartao-escala" aria-labelledby="titulo-escala">
+            <header class="cartao-cabecalho">
+              <h3 id="titulo-escala">Escala por ação</h3>
+              <button type="button" class="botao botao-texto" id="botao-imprimir">Imprimir escala</button>
+            </header>
+            <p class="campo">
+              <label for="escala-acao">Ação</label>
+              <select id="escala-acao"></select>
+            </p>
+            <div id="escala"></div>
+          </section>
+
+          <section class="cartao" aria-labelledby="titulo-historico">
+            <header class="cartao-cabecalho">
+              <h3 id="titulo-historico">Histórico de automações</h3>
+            </header>
+            <ol class="historico" id="historico"></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TELA: SOBRE ===================== -->
+    <section class="tela" id="tela-sobre" aria-labelledby="titulo-sobre" hidden>
+      <header class="tela-cabecalho">
+        <p class="selo">Desafio 3 · Tecnologia para o Impacto Social</p>
+        <h2 id="titulo-sobre">Sobre o projeto</h2>
+        <p>Um MVP low-code para resolver um problema operacional comum em projetos sociais: organizar quem vai ajudar, em qual função e em qual ação.</p>
+      </header>
+
+      <div class="grade-sobre">
+        <article class="cartao cartao-sobre">
+          <h3>Problema identificado</h3>
+          <p>As inscrições de voluntários são feitas por mensagens no WhatsApp e listas de papel. A coordenação não sabe quantas pessoas realmente vão, sobram voluntários em uma função e faltam em outra, contatos se perdem e ninguém é avisado quando uma vaga abre. O resultado é retrabalho, ações desfalcadas e faltas sem aviso.</p>
+        </article>
+        <article class="cartao cartao-sobre">
+          <h3>Público afetado</h3>
+          <ul>
+            <li><strong>Coordenação</strong> do projeto social, que monta as escalas.</li>
+            <li><strong>Voluntários</strong>, que querem ajudar sem burocracia.</li>
+            <li><strong>Comunidade atendida</strong>, que depende de ações bem organizadas.</li>
+          </ul>
+        </article>
+        <article class="cartao cartao-sobre">
+          <h3>Solução proposta</h3>
+          <p>Um sistema web em que o voluntário se inscreve por formulário, os dados vão para um banco de dados (Google Sheets) e um workflow (Google Apps Script) controla vagas, lista de espera, e-mails e lembretes. A coordenação acompanha tudo em um painel.</p>
+        </article>
+        <article class="cartao cartao-sobre">
+          <h3>Principais funcionalidades</h3>
+          <ul>
+            <li>Agenda de ações com vagas por função em tempo real.</li>
+            <li>Formulário de inscrição com validação e consentimento LGPD.</li>
+            <li>Confirmação automática ou lista de espera.</li>
+            <li>Promoção automática da lista de espera quando alguém cancela.</li>
+            <li>E-mails de confirmação, aviso à coordenação e lembrete na véspera.</li>
+            <li>Painel com indicadores, filtros, busca, status e exportação CSV.</li>
+            <li>Escala por ação pronta para impressão.</li>
+          </ul>
+        </article>
+        <article class="cartao cartao-sobre cartao-destaque">
+          <h3>Resultado esperado</h3>
+          <p>Menos tempo da coordenação montando listas, nenhuma inscrição perdida, vagas distribuídas de forma equilibrada, menos faltas graças aos lembretes e dados confiáveis de participação para prestar contas e planejar as próximas ações.</p>
+        </article>
+      </div>
+
+      <section class="secao" aria-labelledby="titulo-arquitetura">
+        <header class="secao-cabecalho">
+          <hgroup>
+            <p class="selo">Como foi construído</p>
+            <h3 id="titulo-arquitetura" class="titulo-secao">Arquitetura do MVP</h3>
+          </hgroup>
+        </header>
+        <ol class="arquitetura">
+          <li>
+            <span class="arquitetura-etapa">Interface</span>
+            <strong>HTML, CSS e JavaScript</strong>
+            <p>Formulários, agenda e painel publicados em um link público.</p>
+          </li>
+          <li>
+            <span class="arquitetura-etapa">Workflow</span>
+            <strong>Google Apps Script</strong>
+            <p>Recebe a inscrição, verifica vagas, decide o status e dispara e-mails.</p>
+          </li>
+          <li>
+            <span class="arquitetura-etapa">Banco de dados</span>
+            <strong>Google Sheets</strong>
+            <p>Abas <em>Acoes</em>, <em>Inscricoes</em> e <em>Historico</em>.</p>
+          </li>
+          <li>
+            <span class="arquitetura-etapa">Notificação</span>
+            <strong>Gmail + gatilho diário</strong>
+            <p>Confirmação, aviso de vaga liberada e lembrete na véspera.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-equipe">
+        <header class="secao-cabecalho">
+          <hgroup>
+            <p class="selo">Créditos</p>
+            <h3 id="titulo-equipe" class="titulo-secao">Equipe</h3>
+          </hgroup>
+        </header>
+        <ul class="equipe">
+          <li class="cartao membro">
+            <span class="membro-avatar" aria-hidden="true">IB</span>
+            <div>
+              <p class="membro-nome">Italo Bomfim</p>
+              <p class="membro-papel">Pesquisa do problema, design, desenvolvimento e automações</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- ===================== DIÁLOGO: NOVA AÇÃO ===================== -->
+  <dialog class="dialogo" id="dialogo-acao" aria-labelledby="titulo-dialogo-acao">
+    <form class="formulario" id="form-acao" novalidate>
+      <header class="dialogo-cabecalho">
+        <h2 id="titulo-dialogo-acao">Nova ação</h2>
+        <button type="button" class="botao botao-texto" data-fechar-dialogo>Fechar</button>
+      </header>
+
+      <p class="campo">
+        <label for="acao-titulo">Título da ação</label>
+        <input type="text" id="acao-titulo" name="titulo" required maxlength="80" placeholder="Ex.: Distribuição de cestas básicas">
+      </p>
+      <div class="campos-triplos">
+        <p class="campo">
+          <label for="acao-data">Data</label>
+          <input type="date" id="acao-data" name="data" required>
+        </p>
+        <p class="campo">
+          <label for="acao-inicio">Início</label>
+          <input type="time" id="acao-inicio" name="inicio" required value="08:00">
+        </p>
+        <p class="campo">
+          <label for="acao-fim">Término</label>
+          <input type="time" id="acao-fim" name="fim" required value="12:00">
+        </p>
+      </div>
+      <p class="campo">
+        <label for="acao-local">Local</label>
+        <input type="text" id="acao-local" name="local" required maxlength="120">
+      </p>
+      <p class="campo">
+        <label for="acao-descricao">Descrição</label>
+        <textarea id="acao-descricao" name="descricao" rows="2" maxlength="300"></textarea>
+      </p>
+
+      <fieldset class="grupo-funcoes-acao">
+        <legend>Funções e número de vagas</legend>
+        <div id="linhas-funcoes"></div>
+        <button type="button" class="botao botao-texto" id="botao-add-funcao">Adicionar função</button>
+      </fieldset>
+
+      <p class="campo-erro campo-erro-geral" id="erro-form-acao" role="alert"></p>
+
+      <footer class="dialogo-rodape">
+        <button type="button" class="botao botao-fantasma" data-fechar-dialogo>Cancelar</button>
+        <button type="submit" class="botao botao-primario" id="botao-salvar-acao">Publicar ação</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="modelo-funcao">
+    <div class="linha-funcao">
+      <label class="campo">
+        <span>Função</span>
+        <input type="text" name="funcao_nome" required maxlength="50" placeholder="Ex.: Recepção">
+      </label>
+      <label class="campo campo-curto">
+        <span>Vagas</span>
+        <input type="number" name="funcao_vagas" required min="1" max="200" value="2">
+      </label>
+      <button type="button" class="botao botao-texto botao-remover" data-remover-funcao>Remover</button>
+    </div>
+  </template>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape-interno">
+      <div class="rodape-sobre">
+        <p class="rodape-marca">Escala Solidária</p>
+        <p>Inscrição e escala de voluntários para projetos sociais.</p>
+      </div>
+      <nav class="rodape-nav" aria-label="Links do rodapé">
+        <ul>
+          <li><a href="#inicio">Ações</a></li>
+          <li><a href="#acompanhar">Minha inscrição</a></li>
+          <li><a href="#sobre">Sobre o projeto</a></li>
+          <li><a href="#coordenacao">Área da coordenação</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape-base">
+      <p>© <span id="ano-atual">2026</span> Escala Solidária</p>
+      <p>Desenvolvido por Italo Bomfim</p>
+    </div>
+  </footer>
+</body>
+</html>

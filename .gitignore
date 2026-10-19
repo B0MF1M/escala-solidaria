@@ -1,0 +1,12 @@
+# Pasta gerada para publicação no Netlify
+dist/
+.netlify/
+
+# Senha do painel (fica só no Apps Script)
+apps-script/Segredo.gs
+
+# Sistema / editores
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
