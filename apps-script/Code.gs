@@ -249,11 +249,13 @@ function exigirChave_(chave) {
   // Proteção contra força bruta: 10 erros seguidos bloqueiam o painel por 15 minutos.
   const cache = CacheService.getScriptCache();
   const erros = Number(cache.get('senha_erros') || 0);
+  if (!chave) throw erro_('Informe a senha da coordenação.', 'CHAVE_INVALIDA'); // não conta como tentativa
   if (erros >= 10) throw erro_('Muitas tentativas de senha. Aguarde 15 minutos e tente novamente.', 'BLOQUEADO');
   if (chave !== esperada) {
     cache.put('senha_erros', String(erros + 1), 900);
     throw erro_('Senha da coordenação incorreta.', 'CHAVE_INVALIDA');
   }
+  if (erros) cache.remove('senha_erros');
 }
 
 /** Antispam: limite global de inscrições por hora (protege a cota de e-mails). */

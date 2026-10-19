@@ -113,7 +113,7 @@
     <section class="tela" id="tela-inscricao" aria-labelledby="titulo-inscricao" hidden>
       <header class="tela-cabecalho">
         <p class="selo">Inscrição</p>
-        <h2 id="titulo-inscricao">Quero ser voluntário</h2>
+        <h1 id="titulo-inscricao">Quero ser voluntário</h1>
         <p>Preencha seus dados e escolha onde quer ajudar. Se a função estiver lotada, você entra automaticamente na lista de espera e é avisado se uma vaga abrir.</p>
       </header>
 
@@ -176,7 +176,7 @@
         </form>
 
         <aside class="cartao cartao-escuro fluxo-info" aria-labelledby="titulo-fluxo">
-          <h3 id="titulo-fluxo">O que acontece quando você envia?</h3>
+          <h2 id="titulo-fluxo">O que acontece quando você envia?</h2>
           <ol class="fluxo">
             <li><strong>Gravação</strong> A inscrição é salva no banco de dados (Google Sheets).</li>
             <li><strong>Verificação de vaga</strong> O workflow confere se ainda há vaga na função escolhida.</li>
@@ -194,7 +194,7 @@
     <section class="tela" id="tela-acompanhar" aria-labelledby="titulo-acompanhar" hidden>
       <header class="tela-cabecalho">
         <p class="selo">Transparência</p>
-        <h2 id="titulo-acompanhar">Acompanhar minha inscrição</h2>
+        <h1 id="titulo-acompanhar">Acompanhar minha inscrição</h1>
         <p>Informe o protocolo recebido e o e-mail usado na inscrição para ver o status atualizado ou avisar que não poderá comparecer.</p>
       </header>
 
@@ -218,7 +218,7 @@
       <header class="tela-cabecalho tela-cabecalho-acoes" id="cabecalho-painel" hidden>
         <hgroup>
           <p class="selo">Gestão</p>
-          <h2 id="titulo-coordenacao">Painel da coordenação</h2>
+          <h1 id="titulo-coordenacao">Painel da coordenação</h1>
           <p>Acompanhe vagas, presença e lista de espera. Toda mudança de status dispara as automações.</p>
         </hgroup>
         <menu class="barra-acoes" id="acoes-painel" aria-label="Ações do painel">
@@ -235,7 +235,7 @@
 
       <form class="login" id="form-chave" aria-labelledby="titulo-login" hidden>
         <p class="selo">Área restrita</p>
-        <h2 id="titulo-login">Acesso da coordenação</h2>
+        <h1 id="titulo-login">Acesso da coordenação</h1>
         <p class="login-texto">Entre com a senha da coordenação para acompanhar inscrições, escalas e indicadores.</p>
         <p class="campo">
           <label for="chave-coordenacao">Senha</label>
@@ -247,18 +247,18 @@
 
       <div class="painel" id="painel-conteudo" aria-busy="true" hidden>
         <section aria-labelledby="titulo-indicadores">
-          <h3 id="titulo-indicadores" class="visualmente-oculto">Indicadores</h3>
+          <h2 id="titulo-indicadores" class="visualmente-oculto">Indicadores</h2>
           <ul class="indicadores" id="indicadores"></ul>
         </section>
 
         <section class="cartao alertas" aria-labelledby="titulo-alertas">
-          <h3 id="titulo-alertas">Pontos de atenção</h3>
+          <h2 id="titulo-alertas">Pontos de atenção</h2>
           <ul class="lista-alertas" id="lista-alertas"></ul>
         </section>
 
         <section class="cartao" aria-labelledby="titulo-inscricoes">
           <header class="cartao-cabecalho">
-            <h3 id="titulo-inscricoes">Inscrições</h3>
+            <h2 id="titulo-inscricoes">Inscrições</h2>
             <p class="contagem" id="contagem-inscricoes"></p>
           </header>
 
@@ -303,7 +303,7 @@
         <div class="painel-colunas">
           <section class="cartao" id="cartao-escala" aria-labelledby="titulo-escala">
             <header class="cartao-cabecalho">
-              <h3 id="titulo-escala">Escala por ação</h3>
+              <h2 id="titulo-escala">Escala por ação</h2>
               <button type="button" class="botao botao-texto" id="botao-imprimir">Imprimir escala</button>
             </header>
             <p class="campo">
@@ -315,9 +315,9 @@
 
           <section class="cartao" aria-labelledby="titulo-historico">
             <header class="cartao-cabecalho">
-              <h3 id="titulo-historico">Histórico de automações</h3>
+              <h2 id="titulo-historico">Histórico de automações</h2>
             </header>
-            <ol class="historico" id="historico"></ol>
+            <ol class="historico" id="historico" tabindex="0" aria-labelledby="titulo-historico"></ol>
           </section>
         </div>
       </div>
@@ -327,17 +327,17 @@
     <section class="tela" id="tela-sobre" aria-labelledby="titulo-sobre" hidden>
       <header class="tela-cabecalho">
         <p class="selo">Desafio 3 · Tecnologia para o Impacto Social</p>
-        <h2 id="titulo-sobre">Sobre o projeto</h2>
+        <h1 id="titulo-sobre">Sobre o projeto</h1>
         <p>Um MVP low-code para resolver um problema operacional comum em projetos sociais: organizar quem vai ajudar, em qual função e em qual ação.</p>
       </header>
 
       <div class="grade-sobre">
         <article class="cartao cartao-sobre">
-          <h3>Problema identificado</h3>
+          <h2>Problema identificado</h2>
           <p>As inscrições de voluntários são feitas por mensagens no WhatsApp e listas de papel. A coordenação não sabe quantas pessoas realmente vão, sobram voluntários em uma função e faltam em outra, contatos se perdem e ninguém é avisado quando uma vaga abre. O resultado é retrabalho, ações desfalcadas e faltas sem aviso.</p>
         </article>
         <article class="cartao cartao-sobre">
-          <h3>Público afetado</h3>
+          <h2>Público afetado</h2>
           <ul>
             <li><strong>Coordenação</strong> do projeto social, que monta as escalas.</li>
             <li><strong>Voluntários</strong>, que querem ajudar sem burocracia.</li>
@@ -345,11 +345,11 @@
           </ul>
         </article>
         <article class="cartao cartao-sobre">
-          <h3>Solução proposta</h3>
+          <h2>Solução proposta</h2>
           <p>Um sistema web em que o voluntário se inscreve por formulário, os dados vão para um banco de dados (Google Sheets) e um workflow (Google Apps Script) controla vagas, lista de espera, e-mails e lembretes. A coordenação acompanha tudo em um painel.</p>
         </article>
         <article class="cartao cartao-sobre">
-          <h3>Principais funcionalidades</h3>
+          <h2>Principais funcionalidades</h2>
           <ul>
             <li>Agenda de ações com vagas por função em tempo real.</li>
             <li>Formulário de inscrição com validação e consentimento LGPD.</li>
@@ -361,7 +361,7 @@
           </ul>
         </article>
         <article class="cartao cartao-sobre cartao-destaque">
-          <h3>Resultado esperado</h3>
+          <h2>Resultado esperado</h2>
           <p>Menos tempo da coordenação montando listas, nenhuma inscrição perdida, vagas distribuídas de forma equilibrada, menos faltas graças aos lembretes e dados confiáveis de participação para prestar contas e planejar as próximas ações.</p>
         </article>
       </div>
@@ -370,7 +370,7 @@
         <header class="secao-cabecalho">
           <hgroup>
             <p class="selo">Como foi construído</p>
-            <h3 id="titulo-arquitetura" class="titulo-secao">Arquitetura do MVP</h3>
+            <h2 id="titulo-arquitetura" class="titulo-secao">Arquitetura do MVP</h2>
           </hgroup>
         </header>
         <ol class="arquitetura">
@@ -401,7 +401,7 @@
         <header class="secao-cabecalho">
           <hgroup>
             <p class="selo">Créditos</p>
-            <h3 id="titulo-equipe" class="titulo-secao">Equipe</h3>
+            <h2 id="titulo-equipe" class="titulo-secao">Equipe</h2>
           </hgroup>
         </header>
         <ul class="equipe">

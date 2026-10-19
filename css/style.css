@@ -23,13 +23,13 @@
   --tinta-2: #3a2b4c;
   --texto: #2f2638;
   --texto-suave: #6e6478;
-  --texto-fraco: #958b9d;
+  --texto-fraco: #776d81;
 
   /* Marca e estados */
   --coral: #e8604a;
   --coral-texto: #c4432e;
   --coral-suave: #fdeee9;
-  --verde: #0f7c74;
+  --verde: #0b6b64;
   --verde-suave: #e3f2ef;
   --ambar: #9a6200;
   --ambar-suave: #fcf1da;
@@ -431,7 +431,7 @@ main:focus {
   margin-bottom: 2.5rem;
 }
 
-.tela-cabecalho h2 {
+.tela-cabecalho h1 {
   margin-bottom: 0.6rem;
   font-size: clamp(2rem, 3.6vw, 2.6rem);
 }
@@ -496,7 +496,7 @@ main:focus {
   border-color: var(--tinta);
 }
 
-.cartao-escuro h3 {
+.cartao-escuro h2 {
   color: #fff;
 }
 
@@ -509,7 +509,7 @@ main:focus {
   margin-bottom: 1.25rem;
 }
 
-.cartao-cabecalho h3 {
+.cartao-cabecalho h2 {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -1166,7 +1166,7 @@ progress.is-lotada::-moz-progress-bar {
   padding: 1.75rem;
 }
 
-.fluxo-info h3 {
+.fluxo-info h2 {
   margin-bottom: 1.5rem;
   font-size: 1.1rem;
 }
@@ -1239,7 +1239,7 @@ progress.is-lotada::-moz-progress-bar {
   color: var(--ambar);
 }
 
-.resultado h3 {
+.resultado h2 {
   margin-bottom: 0.5rem;
   font-size: 1.85rem;
 }
@@ -1382,7 +1382,7 @@ progress.is-lotada::-moz-progress-bar {
   gap: 0.75rem;
 }
 
-.consulta-topo h3 {
+.consulta-topo h2 {
   margin: 0;
   font-size: 1.35rem;
 }
@@ -1512,7 +1512,7 @@ progress.is-lotada::-moz-progress-bar {
   color: var(--texto-fraco);
 }
 
-.alertas h3 {
+.alertas h2 {
   margin-bottom: 1rem;
   font-size: 1.15rem;
 }
@@ -1702,7 +1702,7 @@ progress.is-lotada::-moz-progress-bar {
   border-radius: var(--raio);
 }
 
-.escala-funcao h4 {
+.escala-funcao h3 {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
@@ -1710,7 +1710,7 @@ progress.is-lotada::-moz-progress-bar {
   font-size: 0.98rem;
 }
 
-.escala-funcao h4 span {
+.escala-funcao h3 span {
   font-family: var(--fonte-texto);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1878,7 +1878,7 @@ progress.is-lotada::-moz-progress-bar {
   padding: 1.75rem;
 }
 
-.cartao-sobre h3 {
+.cartao-sobre h2 {
   margin-bottom: 0.75rem;
   font-size: 1.15rem;
 }
@@ -1916,7 +1916,7 @@ progress.is-lotada::-moz-progress-bar {
   border-color: var(--tinta);
 }
 
-.cartao-destaque h3 {
+.cartao-destaque h2 {
   color: #fff;
 }
 
@@ -2097,6 +2097,8 @@ progress.is-lotada::-moz-progress-bar {
 }
 
 .rodape-nav a {
+  display: inline-block;
+  padding-block: 0.35rem;
   color: var(--texto-suave);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -2134,7 +2136,7 @@ progress.is-lotada::-moz-progress-bar {
   box-shadow: 0 24px 48px -32px rgba(34, 23, 47, 0.35);
 }
 
-.login h2 {
+.login h1 {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 1.85rem);
 }

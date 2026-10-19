@@ -842,7 +842,7 @@
     const caixa = $('#resultado-inscricao');
     caixa.innerHTML = `
       <p class="resultado-selo${confirmada ? '' : ' is-espera'}">${confirmada ? 'Vaga garantida' : 'Função lotada'}</p>
-      <h3>${confirmada ? 'Inscrição confirmada' : 'Você está na lista de espera'}</h3>
+      <h2>${confirmada ? 'Inscrição confirmada' : 'Você está na lista de espera'}</h2>
       <p>${confirmada
         ? `Obrigado, ${esc(primeiroNome(inscricao.nome))}! Sua vaga está garantida. Você vai receber um lembrete na véspera.`
         : `Obrigado, ${esc(primeiroNome(inscricao.nome))}! A função escolhida está lotada. Você é o nº ${inscricao.posicao_espera} da fila e será avisado por e-mail se uma vaga abrir.`}</p>
@@ -854,7 +854,7 @@
         <div><dt>Função</dt><dd>${esc(inscricao.funcao)}</dd></div>
         <div><dt>Local</dt><dd>${esc(inscricao.local || '—')}</dd></div>
       </dl>
-      <h4 class="etapas-titulo">Workflow executado automaticamente</h4>
+      <h3 class="etapas-titulo">Workflow executado automaticamente</h3>
       <ol class="etapas">${(etapas || []).map((e) => `<li>${esc(e)}</li>`).join('')}</ol>
       ${MODO_REMOTO ? '' : '<p class="nota-demo">Modo demonstração: nenhum e-mail real é enviado. Guarde o protocolo acima para acompanhar sua inscrição.</p>'}
       <p class="grupo-botoes">
@@ -908,7 +908,7 @@
     $('#resultado-consulta').innerHTML = `
       <article class="cartao consulta" aria-labelledby="consulta-titulo">
         <header class="consulta-topo">
-          <h3 id="consulta-titulo">${esc(i.acao_titulo)}</h3>
+          <h2 id="consulta-titulo">${esc(i.acao_titulo)}</h2>
           <span class="${classeStatus(s)}">${esc(s)}</span>
         </header>
         <ol class="linha-tempo" aria-label="Andamento da inscrição">
@@ -948,21 +948,34 @@
   }
 
   /* ----- Painel da coordenação ----- */
+  let pedidoPainel = 0; // descarta respostas antigas quando há dois pedidos seguidos
   async function carregarPainel({ silencioso = false } = {}) {
     const painel = $('#painel-conteudo');
+    if (MODO_REMOTO && !ApiRemota.chave()) {
+      // Sem senha ainda: mostra o login sem consultar o servidor.
+      painel.hidden = true;
+      $('#cabecalho-painel').hidden = true;
+      $('#form-chave').hidden = false;
+      return;
+    }
+    const meu = ++pedidoPainel;
     if (!silencioso) painel.setAttribute('aria-busy', 'true');
     try {
-      estado.painel = await api.painel();
+      const dados = await api.painel();
+      if (meu !== pedidoPainel) return;
+      estado.painel = dados;
       $('#form-chave').hidden = true;
       $('#cabecalho-painel').hidden = false;
       painel.hidden = false;
       renderPainel();
     } catch (erro) {
+      if (meu !== pedidoPainel) return;
       if (erro.codigo === 'CHAVE_INVALIDA') {
+        sessionStorage.removeItem('escala-chave');
         painel.hidden = true;
         $('#cabecalho-painel').hidden = true;
         $('#form-chave').hidden = false;
-        if (ApiRemota.chave()) toast('Senha da coordenação incorreta.', 'erro');
+        toast('Senha da coordenação incorreta.', 'erro');
         $('#chave-coordenacao').focus();
       } else {
         toast(`Não foi possível carregar o painel: ${erro.message}`, 'erro', 7000);
@@ -1156,7 +1169,7 @@
       const item = (i) => `<li>${esc(i.nome)} <small>· ${esc(i.telefone)}${i.status !== STATUS.CONFIRMADA ? ` · ${esc(i.status)}` : ''}</small></li>`;
       return `
         <section class="escala-funcao" aria-label="${esc(f.nome)}">
-          <h4>${esc(f.nome)} <span>${f.ocupadas}/${f.vagas}</span></h4>
+          <h3>${esc(f.nome)} <span>${f.ocupadas}/${f.vagas}</span></h3>
           ${confirmados.length ? `<ol>${confirmados.map(item).join('')}</ol>` : '<p class="escala-vazia">Nenhum voluntário confirmado ainda.</p>'}
           ${fila.length ? `<p class="escala-espera">Lista de espera</p><ol>${fila.map(item).join('')}</ol>` : ''}
         </section>`;
