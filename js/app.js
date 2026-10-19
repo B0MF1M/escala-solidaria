@@ -1316,6 +1316,23 @@
     });
 
     // Painel
+    const botaoVerSenha = $('#botao-ver-senha');
+    const inputSenha = $('#chave-coordenacao');
+    if (botaoVerSenha && inputSenha) {
+      botaoVerSenha.addEventListener('click', () => {
+        const visivel = inputSenha.type === 'text';
+        inputSenha.type = visivel ? 'password' : 'text';
+        botaoVerSenha.setAttribute('aria-pressed', String(!visivel));
+        botaoVerSenha.setAttribute('aria-label', visivel ? 'Mostrar senha' : 'Ocultar senha');
+        const aberto = botaoVerSenha.querySelector('.icone-olho-aberto');
+        const fechado = botaoVerSenha.querySelector('.icone-olho-fechado');
+        if (aberto && fechado) {
+          aberto.hidden = !visivel;
+          fechado.hidden = visivel;
+        }
+      });
+    }
+
     $('#form-chave').addEventListener('submit', (ev) => {
       ev.preventDefault();
       sessionStorage.setItem('escala-chave', $('#chave-coordenacao').value.trim());

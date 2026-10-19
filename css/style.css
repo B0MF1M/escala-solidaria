@@ -965,6 +965,56 @@ progress.is-lotada::-moz-progress-bar {
   color: var(--texto-fraco);
 }
 
+.campo-senha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.campo-senha input {
+  padding-right: 2.85rem;
+}
+
+.campo-senha input::-ms-reveal,
+.campo-senha input::-ms-clear {
+  display: none;
+}
+
+.botao-mostrar-senha {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--texto-suave);
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: color var(--transicao), background-color var(--transicao);
+}
+
+.botao-mostrar-senha:hover {
+  color: var(--tinta);
+  background-color: rgba(34, 23, 47, 0.06);
+}
+
+.botao-mostrar-senha:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 1px;
+}
+
+.icone-olho {
+  display: block;
+  pointer-events: none;
+}
+
 .campo textarea {
   min-height: 96px;
   resize: vertical;
