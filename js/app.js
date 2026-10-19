@@ -440,7 +440,15 @@
       { id: 'AC-AGASALHO', titulo: 'Campanha do agasalho: triagem', data: somarDias(15), inicio: '14:00', fim: '18:00', local: 'Galpão da Associação de Moradores',
         descricao: 'Separação por tamanho, higienização e organização das roupas doadas.',
         funcoes: [{ nome: 'Triagem de roupas', vagas: 6 }, { nome: 'Organização do estoque', vagas: 3 }],
-        status: 'Aberta', criado_em: haDias(3) }
+        status: 'Aberta', criado_em: haDias(3) },
+      { id: 'AC-AULAS27', titulo: 'Volta às Aulas Solidária 2027', data: '2027-01-23', inicio: '08:30', fim: '12:30', local: 'Centro Comunitário São José · Rua do Campo, 80',
+        descricao: 'Arrecadação, triagem de mochilas e montagem de kits de material escolar para crianças em vulnerabilidade.',
+        funcoes: [{ nome: 'Triagem de materiais e livros', vagas: 6 }, { nome: 'Montagem e embalagem dos kits', vagas: 8 }, { nome: 'Acolhimento e entrega às famílias', vagas: 4 }],
+        status: 'Aberta', criado_em: haDias(1) },
+      { id: 'AC-PLANTIO27', titulo: 'Mutirão de Plantio Urbano 2027', data: '2027-02-27', inicio: '07:30', fim: '11:30', local: 'Parque Ecológico do Bairro · Setor Leste',
+        descricao: 'Preparo do solo, plantio de mudas nativas e irrigação para revitalização da área verde comunitária.',
+        funcoes: [{ nome: 'Preparo do solo e abertura de covas', vagas: 6 }, { nome: 'Plantio e tutoramento de mudas', vagas: 8 }, { nome: 'Apoio na irrigação e registro', vagas: 3 }],
+        status: 'Aberta', criado_em: haDias(1) }
     ];
 
     const C = STATUS.CONFIRMADA;
